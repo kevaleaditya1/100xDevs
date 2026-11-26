@@ -13,4 +13,6 @@ app.post("/health-checkup", function(req,res){
     res.send({response});
 })
 
-app.listen(3000);
+app.listen(3000,function(){
+    console.log("Server is running on port 3000");
+});
