@@ -1,0 +1,31 @@
+<!-- This is a approach 1-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-DOM-Manipulation</title>
+</head>
+<body>
+    <script>
+        function addTodo(){
+            const title = document.getElementById("todoInput").value;
+            const description = document.getElementById("tododescription").value;
+            document.getElementById("todoList").innerHTML += `<div>
+                <div>${title}</div>
+                <div>${description}</div>
+                <button>Done</button>
+                </div>`;
+        }
+    </script>
+    <h1>Todo List</h1>
+    <input type="text" id="todoInput" placeholder="Enter a todo item">
+    <br>
+    <br>
+    <input type="text" id="tododescription" placeholder="Enter a description">
+    <br>
+    <br>
+    <button onclick="addTodo()">Add Todo</button>
+    <div id="todoList"></div>
+</body>
+</html>

@@ -5,25 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM</title>
 </head>
-<Script>
+<body>
+    <Script>
+        let timeout;
+        function debouncePopulateSum(){
+            clearTimeout(timeout);
+            timeout = setTimeout( function(){
+                Populatesum()
+            }, 1000);
+        }
         function Populatesum(){ 
             const a = document.getElementById("num1").value;
             const b = document.getElementById("num2").value;
-            //const element = document.getElementById("finalsum");
             const element = document.getElementById("finalsum");
             element.innerHTML = parseInt(a) + parseInt(b);
             console.log(element);
         }
     </Script>
-<body>
-    
     <div style="text-align: center;">
         <h1>DOM Manipulation</h1>
         <input oninput="Populatesum()" id="num1" type="text" placeholder="Enter first number">
         <br>
         <input oninput="Populatesum()" type="text" id="num2" placeholder="Enter second number">
         <br>
-        <button onclick="Populatesum()">Calculate sum</button>
+      <!-- <button onclick="Populatesum()">Calculate sum</button> -->
     </div>
     <div id = "finalsum"></div>
 </body>

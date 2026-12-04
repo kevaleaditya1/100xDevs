@@ -1,0 +1,50 @@
+<!-- This is a approach 2 using append child, create element-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-DOM-Manipulation</title>
+</head>
+<body>
+    <script>
+        let globalId = 1;
+        function MarkAsDone(TodoId){
+            const parent = document.getElementById(TodoId);
+            parent.children[2].innerHTML = "Done";
+        }
+
+        function createTodoElement(title,description,Id){
+            const child = document.createElement("div");
+            const grandchild= document.createElement("div");
+            grandchild.innerHTML = title;
+            const grandchild2= document.createElement("div");
+            grandchild2.innerHTML = description;
+            const button = document.createElement("button");
+            button.innerHTML = "Mark As Done";
+            button.setAttribute("onclick",`MarkAsDone(${Id})`);
+            child.appendChild(grandchild);
+            child.appendChild(grandchild2);
+            child.appendChild(button);
+            child.setAttribute("id",Id);
+            return child;
+        }
+        function addTodo(){
+            const title = document.getElementById("todoInput").value;
+            const description = document.getElementById("tododescription").value;
+            const parent = document.getElementById("todoList");
+
+            parent.appendChild(createTodoElement(title, description,globalId++));
+        }
+    </script>
+    <h1>Todo List</h1>
+    <input type="text" id="todoInput" placeholder="Enter a todo item">
+    <br>
+    <br>
+    <input type="text" id="tododescription" placeholder="Enter a description">
+    <br>
+    <br>
+    <button onclick="addTodo()">Add Todo</button>
+    <div id="todoList"></div>
+</body>
+</html>
