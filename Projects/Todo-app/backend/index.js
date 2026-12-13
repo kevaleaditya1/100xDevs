@@ -1,22 +1,24 @@
 const express = require('express');
 const { createTodo, updateTodo } = require('./types');
 const { todo } = require('./db');
+const cors = require('cors');
 
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });
 
 
-app.get('/todos', async(req,res)=>{
+app.get('/todo', async(req,res)=>{
 const result = await todo.find()
   res.json(result);
 })
 
-app.post('/todos', async (req,res)=>{
+app.post('/todo', async (req,res)=>{
     const createpayload = req.body;
     const pasredPayload = createTodo.safeParse(createpayload);
     if(!pasredPayload.success){
@@ -31,6 +33,9 @@ app.post('/todos', async (req,res)=>{
       description: createpayload.description,
       completed: false,
     })
+    res.json({
+      message: "Todo created successfully"
+    })
 })
 
 app.put('/completed', async (req,res)=>{
@@ -43,12 +48,13 @@ app.put('/completed', async (req,res)=>{
       return;
     }
     await todo.update({
-     _id: req.body.id
-    },{
-      completed: true
+        _id: req.body.id
+    }, {
+      completed: true  
     })
+
     res.json({
-      message: "Todo updated successfully"
+        msg: "Todo marked as completed"
     })
 })
 app.listen(3000, () => {

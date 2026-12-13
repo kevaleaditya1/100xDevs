@@ -9,7 +9,7 @@ const updateTodo = zod.object({
     id : zod.string(),
 })
 
-modules.exports = {
+module.exports = {
     createTodo: createTodo,
     updateTodo: updateTodo
 }

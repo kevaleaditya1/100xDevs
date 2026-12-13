@@ -5,10 +5,12 @@ mongoose.connect('mongodb+srv://kevaleaditya1_db_user:QUKWNGC2tPW0ukb1@cluster0.
 const TodoSchema = new mongoose.Schema({
     title: String,
     description : String,
-    completed: Boolean,
+    completed: {
+        type: Boolean, 
+        default: false},
 })
 
-mongoose.model('Todo', TodoSchema);
+const todo = mongoose.model('Todo', TodoSchema);
 
 module.exports = {
     todo
